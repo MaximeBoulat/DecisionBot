@@ -2,12 +2,21 @@
 
 ## Introduction
 
-DecisionBot is an experimental harness for studying how an AI agent and independent verifiers succeed or fail on the same data-analysis tasks. It consists of two testing loops:
+DecisionBot is an experimental harness for studying how an AI agent and independent verifiers succeed or fail on the same data-analysis tasks. It was developed to substantiate a submission to AWS Agentic AI call for proposals - Fall 2026..
+
+## Reproduce the proposal results
+
+Run the [Appendix F notebook](notebooks/reproduce_proposal_results.ipynb).
+
+It uses the reviewer predictions and the ground truth labels from running the full experiment described below; no API credentials, model calls, or private answer key are required. 
+
+
+### Experiment flow
+
+It consists of two testing loops:
 
 1. **Agent execution:** an autonomous agent uses model inference and tools to solve tasks from the [DABstep benchmark](https://huggingface.co/datasets/adyen/DABstep). In the **shadow configuration used for the published experiment**, Luna decides every step of the main trajectory while Jev proposes tool and bounded-argument choices alongside it. Eligible disagreements produce separate continuations that force one Jev choice before Luna resumes.
 2. **Step verification:** recorded main episodes are replayed as review contexts. Jev and Luna independently assess each selected step using the task, documentation, and preceding trajectory. Their judgments are compared with separately constructed correctness labels to measure error detection, false alarms, and shared misses.
-
-### Experiment flow
 
 ```mermaid
 flowchart TB
@@ -124,6 +133,8 @@ uv run src/verify.py report --run-dir "$R"
 - `build` creates `points.jsonl` and `labels.jsonl` without model calls. It uses the recorded steps and introduces no seeded errors.
 - `ask` reviews labelled steps by default and appends results to `verdicts.jsonl`. Repeating the same command resumes from cached successful responses. `--all` also reviews unlabelled steps; that expands beyond the published evaluation.
 - `report` prints the built-in evaluation. Its per-question and composite-score selection is distinct from the paper's analysis, which used the action score `1 - P(proceed)` on pooled labelled steps.
+
+
 
 ## Architecture
 

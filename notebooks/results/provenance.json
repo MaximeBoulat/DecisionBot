@@ -1,0 +1,15 @@
+{
+  "source_directory": "out/runs/shadow-20261022T041321930239Z/verifier",
+  "reviewers": {
+    "jev": "decision:jev-latest",
+    "luna": "openai:gpt-6-luna@medium"
+  },
+  "source_sha256": {
+    "points.jsonl": "7db246f7fa0f8665367dc0302283ee4713c418b451f2dc4e7b03c7a70e00b5f4",
+    "labels.jsonl": "025c168c5b46f2071612686ba6aaaf968f0403bed7042ca0fe9b091a72891acb",
+    "verdicts.jsonl": "78f2362621f8a98d969db4e9c8ee89d25c969cbc3ddd4b24ddd285a5f3d06e76"
+  },
+  "extracted_sha256": "18f817f983545cfec256a1fcb12c0cc16744efc8c3cfe24600db6b531598b2fd",
+  "rows": 909,
+  "extraction": "Non-null labels in labels.jsonl file order, joined by point_id to points and the two reviewer verdicts; only identifiers, tool, label and P(proceed) are retained."
+}
